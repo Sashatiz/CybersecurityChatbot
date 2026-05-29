@@ -1,0 +1,122 @@
+﻿<Window x:Class="CybersecurityChatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CybersecurityChatbot"
+        mc:Ignorable="d"
+        Title="Cybersecurity Awareness Bot" 
+        Height="700" 
+        Width="1000"
+        Background="Beige"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Main container for the whole window -->
+    <Grid Margin="15">
+        
+        <!-- Defines the rows used for header, chat area, and input area -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="246*"/>
+            <RowDefinition Height="139*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER SECTION-->
+
+        <Border Background="CadetBlue"
+                CornerRadius="15"
+                Padding="15"
+                Margin="0,0,0,10">
+            
+            <!-- Holds the title, subtitle, and ASCII art vertically -->
+            <StackPanel>
+
+                <!-- Main application title -->
+                <TextBlock Text="🛡 CYBERSECURITY AWARENESS BOT"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="Aqua"
+                           HorizontalAlignment="Center"/>
+
+                <!-- Subtitle text -->
+                <TextBlock Text="Stay Safe Online"
+                           Foreground="White"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           Margin="0 5 0 0"/>
+
+                <!-- ASCII art logo/banner -->
+                <TextBlock FontFamily="Consolas"
+                           Foreground="Lime"
+                           FontSize="12"
+                           TextAlignment="Center"
+                           Margin="0 10 0 0"
+                           Text="
+                                    &#x0a;██████╗██╗   ██╗██████╗ ███████╗██████╗      ██████╗  ██████╗ ████████╗
+                                    &#x0a;██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗     ██╔══██╗██╔═══██╗╚══██╔══╝
+                                    &#x0a;██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝     ██████╔╝██║   ██║   ██║   
+                                    &#x0a;██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗     ██╔══██╗██║   ██║   ██║   
+                                    &#x0a;╚██████╗   ██║   ██████╔╝███████╗██║  ██║     ██████╔╝╚██████╔╝   ██║   
+                                    &#x0a; ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝     ╚═════╝  ╚═════╝    ╚═╝
+                                      " Height="102" Width="928"/>
+                          
+            </StackPanel>
+        </Border>
+
+        <!-- CHAT DISPLAY SECTION-->
+
+        <Border
+                Background="CadetBlue"
+                CornerRadius="10"
+                Padding="10" Margin="0,209,0,0" Grid.RowSpan="3">
+
+            <!-- Allows chat messages to scroll when there is too much text -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                <!-- Read-only textbox used to display chatbot messages -->
+                <TextBox x:Name="ChatDisplay"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         FontSize="15"
+                         Background="LightGray"
+                         Foreground="White"
+                         BorderThickness="0"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Hidden"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- INPUT AREA SECTION -->
+
+        <Grid Grid.Row="3" Margin="0,15,0,0">
+
+            <!-- Creates two columns: one for input and one for the send button -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="140"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Textbox where the user types their message -->
+            <TextBox x:Name="UserInput"
+                     Height="45"
+                     FontSize="16"
+                     Padding="10"
+                     Background="SkyBlue"
+                     Foreground="Black"
+                     BorderBrush="CadetBlue"
+                     KeyDown="UserInput_KeyDown"/>
+
+            <Button Grid.Column="1"
+                    Content="Send"
+                    Height="45"
+                    Margin="10 0 0 0"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Background="CadetBlue"
+                    Foreground="Black"
+                    Click="SendButton_Click"/>
+        </Grid>
+
+    </Grid>
+</Window>
